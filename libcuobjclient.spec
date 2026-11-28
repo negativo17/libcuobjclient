@@ -6,7 +6,7 @@
 
 Name:           libcuobjclient
 Epoch:          1
-Version:        1.3.0.109
+Version:        1.4.0.107
 Release:        1%{?dist}
 Summary:        NVIDIA CUDA cuObject Client
 License:        CUDA Toolkit
@@ -43,10 +43,12 @@ RDMA Acceleration for S3-Compatible Object Storage.
 mkdir -p %{buildroot}%{_includedir}
 mkdir -p %{buildroot}%{_libdir}
 mkdir -p %{buildroot}%{_libdir}/pkgconfig/
+mkdir -p %{buildroot}%{_sysconfdir}
 
 cp -fr include/* %{buildroot}%{_includedir}/
 cp -fr lib/lib* %{buildroot}%{_libdir}/
 cp -fr %{SOURCE3} %{buildroot}/%{_libdir}/pkgconfig/
+cp -fr etc/* %{buildroot}%{_sysconfdir}/
 
 # Set proper variables
 sed -i \
@@ -57,6 +59,7 @@ sed -i \
 
 %files
 %license LICENSE
+%config(noreplace) %{_sysconfdir}/cuobj.json
 %{_libdir}/libcuobjclient.so.*
 
 %files devel
@@ -68,6 +71,10 @@ sed -i \
 %{_libdir}/pkgconfig/cuobjclient.pc
 
 %changelog
+* Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:1.4.0.107-1
+- Update to 1.4.0.107.
+- Add default configuration file.
+
 * Tue Sep 29 2026 Simone Caronni <negativo17@gmail.com> - 1:1.3.0.109-1
 - Update to 1.3.0.109.
 
