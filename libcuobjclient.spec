@@ -6,7 +6,7 @@
 
 Name:           libcuobjclient
 Epoch:          1
-Version:        1.4.0.107
+Version:        1.4.0.109
 Release:        1%{?dist}
 Summary:        NVIDIA CUDA cuObject Client
 License:        CUDA Toolkit
@@ -71,6 +71,9 @@ sed -i \
 %{_libdir}/pkgconfig/cuobjclient.pc
 
 %changelog
+* Fri Dec 11 2026 Simone Caronni <negativo17@gmail.com> - 1:1.4.0.109-1
+- Update to 1.4.0.109.
+
 * Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 1:1.4.0.107-1
 - Update to 1.4.0.107.
 - Add default configuration file.
